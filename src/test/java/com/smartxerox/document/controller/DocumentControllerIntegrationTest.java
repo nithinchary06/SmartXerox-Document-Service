@@ -50,6 +50,19 @@ class DocumentControllerIntegrationTest {
     }
 
     @Test
+    void rejectsNonPdfExtensionAndMimeBeforeScanning() throws Exception {
+        byte[] validPdf = createPdf(1);
+        MockMultipartFile wrongExtension = new MockMultipartFile("file", "document.txt", "application/pdf", validPdf);
+        mvc.perform(multipart("/api/v1/documents").file(wrongExtension).header("X-Document-Service-Key", KEY))
+                .andExpect(status().isBadRequest());
+
+        MockMultipartFile wrongMime = new MockMultipartFile("file", "document.pdf", "image/png", validPdf);
+        mvc.perform(multipart("/api/v1/documents").file(wrongMime).header("X-Document-Service-Key", KEY))
+                .andExpect(status().isBadRequest());
+        verify(scanner, never()).scan(any(byte[].class));
+    }
+
+    @Test
     void cleanPdfUploadMetadataAndDownloadWork() throws Exception {
         byte[] bytes = createPdf(2);
         MockMultipartFile file = new MockMultipartFile("file", "../../report.pdf", "application/pdf", bytes);
