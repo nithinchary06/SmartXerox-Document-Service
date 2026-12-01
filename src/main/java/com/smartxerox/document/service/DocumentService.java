@@ -2,7 +2,7 @@ package com.smartxerox.document.service;
 
 import com.smartxerox.document.dto.DocumentResponse;
 import com.smartxerox.document.entity.DocumentRecord;
-import com.smartxerrox.document.enums.DocumentScanStatus;
+import com.smartxerox.document.enums.DocumentScanStatus;
 import com.smartxerox.document.repository.DocumentRepository;
 import com.smartxerrox.document.scanner.MalwareScanner;
 import com.smartxerrox.document.scanner.ScanResult;
