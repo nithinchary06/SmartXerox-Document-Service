@@ -29,7 +29,7 @@ public class ClamAvScanner implements MalwareScanner {
             socket.connect(new InetSocketAddress(host, port), timeoutMs);
             socket.setSoTimeout(timeoutMs);
             DataOutputStream out = new DataOutputStream(socket.getOutputStream());
-            out.write("zINSTREAM\\0".getBytes(StandardCharsets.US_ASCII));
+            out.write("zINSTREAM\0".getBytes(StandardCharsets.US_ASCII));
             int offset = 0;
             while (offset < content.length) {
                 int chunk = Math.min(2048, content.length - offset);
