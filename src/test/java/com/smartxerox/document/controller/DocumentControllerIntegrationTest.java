@@ -5,6 +5,7 @@ import com.smartxerox.document.enums.DocumentScanStatus;
 import com.smartxerox.document.repository.DocumentRepository;
 import com.smartxerox.document.scanner.MalwareScanner;
 import com.smartxerox.document.scanner.ScanResult;
+import com.smartxerox.document.scanner.ScannerUnavailableException;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,6 +19,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 import java.io.ByteArrayOutputStream;
 import static org.mockito.ArgumentMatchers.any;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -94,11 +96,11 @@ class DocumentControllerIntegrationTest {
 
     @Test
     void scannerUnavailableFailsClosedWithoutPersistingDocument() throws Exception {
-        when(scanner.scan(any(byte[].class))).thenThrow(new RuntimeException("scanner down"));
+        when(scanner.scan(any(byte[].class))).thenThrow(new ScannerUnavailableException("scanner down"));
         long before = repository.count();
         mvc.perform(multipart("/api/v1/documents").file(pdfFile("retry.pdf"))
                 .header("X-Document-Service-Key", KEY))
-                .andExpect(status().isInternalServerError());
+                .andExpect(status().isServiceUnavailable());
         assertEquals(before, repository.count());
     }
 
