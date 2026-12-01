@@ -14,7 +14,10 @@ Secure document-upload microservice for SmartXerox. Initial scope: PDF-only uplo
 All document endpoints except GET /health require X-Document-Service-Key. Uploads fail closed if ClamAV is unavailable. Only CLEAN documents can be downloaded.
 
 ## Run locally
-Set environment variables from .env.example. Start ClamAV using Docker Compose, then run:
+1. Create the MySQL database smartxerox_document_db.
+2. Copy .env.example to your environment and set a long random DOCUMENT_SERVICE_KEY.
+3. Start the malware scanner: `docker compose up -d clamav` (first start may take time to download signatures).
+4. Start the service:
 
     mvn spring-boot:run
 
