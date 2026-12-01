@@ -9,7 +9,6 @@ import java.util.UUID;
 @Table(name = "documents")
 public class DocumentRecord {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(name = "original_name", nullable = false, length = 255)
