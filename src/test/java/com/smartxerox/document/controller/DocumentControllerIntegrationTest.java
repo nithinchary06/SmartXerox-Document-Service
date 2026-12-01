@@ -1,7 +1,6 @@
 package com.smartxerox.document.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.smartxerox.document.enums.DocumentScanStatus;
 import com.smartxerox.document.repository.DocumentRepository;
 import com.smartxerox.document.scanner.MalwareScanner;
 import com.smartxerox.document.scanner.ScanResult;
