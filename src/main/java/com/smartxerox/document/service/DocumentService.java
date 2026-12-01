@@ -6,7 +6,6 @@ import com.smartxerox.document.enums.DocumentScanStatus;
 import com.smartxerox.document.repository.DocumentRepository;
 import com.smartxerox.document.scanner.MalwareScanner;
 import com.smartxerox.document.scanner.ScanResult;
-import com.smartxerox.document.scanner.ScannerUnavailableException;
 import com.smartxerox.document.storage.PrivateFileStorage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
