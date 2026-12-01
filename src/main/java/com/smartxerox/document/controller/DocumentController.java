@@ -2,7 +2,7 @@ package com.smartxerox.document.controller;
 
 import com.smartxerox.document.dto.DocumentResponse;
 import com.smartxerox.document.enums.DocumentScanStatus;
-import com.smartxerrox.document.service.DocumentService;
+import com.smartxerox.document.service.DocumentService;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
