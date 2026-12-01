@@ -7,7 +7,8 @@ RUN mvn --batch-mode --no-transfer-progress clean package -DskipTests
 FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* \
-    && groupadd --system app && useradd --system --gid app --home-dir /app app
+    && groupadd --system app && useradd --system --gid app --home-dir /app app \
+    && mkdir -p /var/smartxerox/documents && chown -R app:app /var/smartxerox/documents
 COPY --from=build /workspace/target/*.jar /app/app.jar
 USER app
 EXPOSE 8082
